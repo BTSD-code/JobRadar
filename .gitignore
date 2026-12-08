@@ -1,0 +1,27 @@
+# Secrets
+.env
+
+# Local data and logs
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+logs/
+
+# Hand labels stay local (they reference postings in your own database)
+data/labels/*.csv
+
+# Profiles (copy of profile.example.toml)
+/profiles/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# macOS
+.DS_Store

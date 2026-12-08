@@ -1,0 +1,61 @@
+# Your job-seeker profile. Copy to profiles/me.toml (git-ignored) and edit.
+#   mkdir -p profiles && cp profile.example.toml profiles/me.toml
+# Check how many postings each choice leaves:  uv run jobradar match --counts
+# Codes are the label values in src/jobradar/labels.py.
+
+# Countries (ISO codes). Empty list = every country.  e.g. ["IT", "DE", "GB", "ES", "FR", "NL"]
+countries = ["IT", "DE", "GB", "ES", "FR"]
+
+# The main filter: only these role families are sent. Empty list = all.
+# software_it data_analytics engineering construction_trades manufacturing_production
+# logistics_transport sales_bizdev marketing_comms finance_accounting hr_admin
+# legal_compliance product_design management_exec healthcare_care hospitality_retail
+# education_research customer_support other
+role_families = ["data_analytics", "software_it", "finance_accounting"]
+
+# Languages you speak well enough for a job (two-letter codes). A posting that
+# REQUIRES a language not on this list is left out.
+languages = ["en", "it"]
+
+# Languages you speak natively. A posting that demands a native speaker of
+# another language ("native English speaker required") is left out.
+native_languages = ["en"]
+
+# Working arrangements you accept: onsite, hybrid, remote. Postings whose
+# arrangement is unknown are kept.
+remote = ["onsite", "hybrid", "remote"]
+
+# --- the rest only changes the order (except seniority, see below) ---
+# Point values live in WEIGHTS in src/jobradar/match.py.
+
+# Employer industries you prefer (+20 on a match).
+# tech_software finance_insurance professional_services healthcare_pharma
+# manufacturing_industrial automotive_mobility energy_utilities construction_realestate
+# retail_consumer hospitality_travel_food logistics_transport media_marketing
+# education_research public_nonprofit other
+industries = ["finance_insurance", "tech_software"]
+
+# Seniority levels that fit you (+10 if it matches, -10 if one level off;
+# two or more levels off is left out).
+# intern junior mid senior lead exec
+seniority = ["mid", "senior"]
+
+# Your years of experience; each year a posting asks beyond this costs 20 points.
+years_experience = 5
+
+# true if you need visa sponsorship or relocation help:
+# "yes" pushes a posting up (+30), "no" (must already have the right to work) sinks
+# it (-400), "not mentioned" changes nothing.
+needs_visa = false
+
+# Words that make a posting yours: skills, tools, topics, job words. Each found in
+# the title adds 30, each found only in the description adds 10 (at most 60 in all).
+# Matched as whole words, any case. e.g. ["python", "sql", "risk", "quant", "power bi"]
+keywords = []
+
+# Words that describe you ("patient", "careful", "outgoing"). Each found in a posting
+# adds only 1, at most 5 in all: a nudge, since nearly every ad uses such words.
+traits = []
+
+# How many postings per digest.
+top_n = 5
